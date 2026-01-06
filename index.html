@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Email Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="wrapper">
+        <div class="container">
+            <h1>Email Finder 🔍</h1>
+            <p class="subtitle">Find professional emails by entering a domain name.</p>
+
+            <form method="POST" class="search-form">
+                <input type="text" name="domain" placeholder="e.g. example.com" required>
+                <button type="submit">Find Emails</button>
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+           {% if emails %}
+    <div class="results">
+        <h2>Results ✉️</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Type</th>
+                    <th>Confidence</th>
+                    <th>Position</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for email in emails %}
+                    <tr>
+                        <td>{{ email.value }}</td>
+                        <td>{{ email.type or 'N/A' }}</td>
+                        <td>{{ email.confidence or 'N/A' }}</td>
+                        <td>{{ email.position or 'N/A' }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+
+
+
+        </div>
+
+        <footer>
+            <p>Made with 💻 using Flask & Hunter.io API</p>
+        </footer>
+    </div>
+</body>
+</html>
